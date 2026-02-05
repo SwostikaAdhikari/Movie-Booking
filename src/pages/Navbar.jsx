@@ -1,8 +1,8 @@
 // src/components/Navbar.jsx
 import React, { useState } from 'react';
+import { Link } from 'react-router-dom';
 
 function Navbar() {
-    const [search, setSearch] = useState("");
     const [showGenres, setShowGenres] = useState(false);
 
     const genres = [
@@ -28,33 +28,40 @@ function Navbar() {
                 🎬 Cinebook
             </div>
 
-            {/* Center Section: Search & Categories */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '15px', flex: 0.8, justifyContent: 'center' }}>
+            {/* Menu Links */}
+            <ul style={{
+                display: 'flex',
+                gap: '25px',
+                listStyle: 'none',
+                alignItems: 'center',
+                margin: 0,
+                padding: 0
+            }}>
+                <li>
+                    <Link to="/movies" style={{ textDecoration: 'none', color: 'white', fontWeight: 500, fontSize: '16px' }}>
+                        Movies
+                    </Link>
+                </li>
 
-                {/* Categories Dropdown */}
-                <div style={{ position: 'relative' }}>
+                <li style={{ position: 'relative' }}>
                     <button
                         onClick={() => setShowGenres(!showGenres)}
                         style={{
-                            background: 'rgba(255,255,255,0.1)',
+                            background: 'transparent',
                             color: 'white',
-                            border: '1px solid rgba(255,255,255,0.2)',
-                            padding: '10px 15px',
-                            borderRadius: '20px',
+                            border: 'none',
                             cursor: 'pointer',
-                            display: 'flex',
-                            alignItems: 'center',
-                            gap: '8px',
-                            fontSize: '14px'
+                            fontWeight: 500,
+                            fontSize: '16px'
                         }}
                     >
-                        📂 Categories ▾
+                        Category ▾
                     </button>
 
                     {showGenres && (
                         <div style={{
                             position: 'absolute',
-                            top: '45px',
+                            top: '30px',
                             left: 0,
                             background: '#222',
                             borderRadius: '12px',
@@ -78,46 +85,26 @@ function Navbar() {
                             ))}
                         </div>
                     )}
-                </div>
+                </li>
 
-                {/* Search Bar */}
-                <div style={{ position: 'relative', width: '60%' }}>
-                    <input
-                        type="text"
-                        placeholder="Search movies..."
-                        value={search}
-                        onChange={(e) => setSearch(e.target.value)}
-                        style={{
-                            width: '100%',
-                            padding: '10px 20px',
-                            borderRadius: '25px',
-                            border: 'none',
-                            outline: 'none',
-                            background: '#2a2a2a',
-                            color: 'white',
-                            fontSize: '14px'
-                        }}
-                    />
-                    <button style={{
-                        position: 'absolute',
-                        right: '12px',
-                        top: '50%',
-                        transform: 'translateY(-50%)',
-                        background: 'transparent',
-                        border: 'none',
-                        cursor: 'pointer'
-                    }}>
-                        🔍
-                    </button>
-                </div>
-            </div>
+                <li>
+                    <Link to="/genre" style={{ textDecoration: 'none', color: 'white', fontWeight: 500, fontSize: '16px' }}>
+                        Genre
+                    </Link>
+                </li>
 
-            {/* Right Side Icons */}
-            <div style={{ display: 'flex', gap: '25px', fontSize: '20px', alignItems: 'center' }}>
-                <span title="Home" style={{ cursor: 'pointer', opacity: 0.8 }}>🏠</span>
-                <span title="My Movies" style={{ cursor: 'pointer', opacity: 0.8 }}>🍿</span>
-                <span title="Notifications" style={{ cursor: 'pointer', opacity: 0.8 }}>🔔</span>
-            </div>
+                <li>
+                    <Link to="/contact" style={{ textDecoration: 'none', color: 'white', fontWeight: 500, fontSize: '16px' }}>
+                        Contact
+                    </Link>
+                </li>
+
+                <li>
+                    <Link to="/login" style={{ textDecoration: 'none', color: 'white', fontWeight: 500, fontSize: '16px' }}>
+                        Login
+                    </Link>
+                </li>
+            </ul>
         </nav>
     );
 }
